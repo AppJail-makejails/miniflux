@@ -91,6 +91,11 @@ sysvshm: new
 
 ### Environment (OCI image)
 
+* `ADMIN_PASSWORD` (mandatory): Admin password (generated if left empty)
+* `ADMIN_USERNAME` (default: `admin`): Admin user name
+* `CREATE_ADMIN` (default: `1`): Create the first admin user on startup
+* `DATABASE_URL` (mandatory): PostgreSQL DSN, e.g. postgres://miniflux:pass@host/miniflux?sslmode=disable
+* `RUN_MIGRATIONS` (default: `1`): Run SQL migrations on startup
 * `PGID` (default: `1000`): Equivalent to `PUID` but for the Process Group ID.
 * `PUID` (default: `1000`): Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
 * `UMASK` (default: `0022`): Override default umask setting.
@@ -109,3 +114,11 @@ build:
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
 ```
+
+## Notes
+
+1. Miniflux stores everything in PostgreSQL: there is no local data volume.
+   Install a PostgreSQL stack first and pass its DSN as DATABASE_URL.
+2. RUN_MIGRATIONS, CREATE_ADMIN, ADMIN_USERNAME and ADMIN_PASSWORD are only
+   needed for the first boot; they can be removed from the stack's .env once
+   the admin exists.

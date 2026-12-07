@@ -1,0 +1,51 @@
+services:
+  miniflux:
+    image: ghcr.io/appjail-makejails/miniflux:15.1
+    restart: unless-stopped
+    ports:
+      - 8080:8080/tcp
+    environment:
+      ADMIN_PASSWORD: ""
+      ADMIN_USERNAME: admin
+      CREATE_ADMIN: "1"
+      DATABASE_URL: ""
+      RUN_MIGRATIONS: "1"
+      PGID: "1000"
+      PUID: "1000"
+      UMASK: "0022"
+x-daemonless:
+  title: Miniflux
+  description: Miniflux is a minimalist and opinionated feed reader. It's simple, fast, lightweight and super easy to install.
+  category: Productivity & Docs
+  upstream_url: https://github.com/miniflux/v2
+  web_url: https://miniflux.app
+  appjail: true
+  docs:
+    ports:
+      "8080": Web UI
+    env:
+      ADMIN_PASSWORD:
+        desc: Admin password (generated if left empty)
+        type: secret
+        level: primary
+      ADMIN_USERNAME:
+        desc: Admin user name
+        level: primary
+      CREATE_ADMIN:
+        desc: Create the first admin user on startup
+        level: advanced
+      DATABASE_URL:
+        desc: PostgreSQL DSN, e.g. postgres://miniflux:pass@host/miniflux?sslmode=disable
+        level: primary
+      RUN_MIGRATIONS:
+        desc: Run SQL migrations on startup
+        level: advanced
+      PGID:
+        desc: Equivalent to `PUID` but for the Process Group ID.
+        level: advanced
+      PUID:
+        desc: Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
+        level: advanced
+      UMASK:
+        desc: Override default umask setting.
+        level: advanced
