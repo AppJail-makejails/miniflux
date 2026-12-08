@@ -91,7 +91,7 @@ sysvshm: new
 
 ### Environment (OCI image)
 
-* `ADMIN_PASSWORD` (mandatory): Admin password (generated if left empty)
+* `ADMIN_PASSWORD` (mandatory): Admin password
 * `ADMIN_USERNAME` (default: `admin`): Admin user name
 * `CREATE_ADMIN` (default: `1`): Create the first admin user on startup
 * `DATABASE_URL` (mandatory): PostgreSQL DSN, e.g. postgres://miniflux:pass@host/miniflux?sslmode=disable

@@ -25,7 +25,7 @@ x-daemonless:
       "8080": Web UI
     env:
       ADMIN_PASSWORD:
-        desc: Admin password (generated if left empty)
+        desc: Admin password
         type: secret
         level: primary
       ADMIN_USERNAME:
